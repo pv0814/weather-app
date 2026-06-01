@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SkyWatch – Weather Forecast</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <div class="stars" id="stars"></div>
+
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">🌤 SkyWatch</div>
+      <div class="datetime" id="datetime"></div>
+    </header>
+
+    <!-- Search -->
+    <div class="search-section">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="cityInput" placeholder="Search city..." autocomplete="off"/>
+        <button id="searchBtn">Go</button>
+      </div>
+      <div class="quick-cities">
+        <button class="city-tag" onclick="loadWeather('London')">London</button>
+        <button class="city-tag" onclick="loadWeather('Tokyo')">Tokyo</button>
+        <button class="city-tag" onclick="loadWeather('New York')">New York</button>
+        <button class="city-tag" onclick="loadWeather('Mumbai')">Mumbai</button>
+        <button class="city-tag" onclick="loadWeather('Hyderabad')">Hyderabad</button>
+      </div>
+    </div>
+
+    <!-- Main Weather Card -->
+    <div class="main-card" id="mainCard">
+      <div class="city-name" id="cityName">Select a City</div>
+      <div class="country" id="countryName">—</div>
+      <div class="weather-icon-big" id="weatherIcon">🌍</div>
+      <div class="temperature" id="temperature">--°</div>
+      <div class="weather-desc" id="weatherDesc">Search a city to begin</div>
+      <div class="feels-like" id="feelsLike"></div>
+
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat-icon">💧</div>
+          <div class="stat-value" id="humidity">--%</div>
+          <div class="stat-label">Humidity</div>
+        </div>
+        <div class="stat">
+          <div class="stat-icon">💨</div>
+          <div class="stat-value" id="wind">-- km/h</div>
+          <div class="stat-label">Wind</div>
+        </div>
+        <div class="stat">
+          <div class="stat-icon">👁️</div>
+          <div class="stat-value" id="visibility">-- km</div>
+          <div class="stat-label">Visibility</div>
+        </div>
+        <div class="stat">
+          <div class="stat-icon">🌡️</div>
+          <div class="stat-value" id="pressure">-- hPa</div>
+          <div class="stat-label">Pressure</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sun Times -->
+    <div class="sun-row">
+      <div class="sun-card">
+        <span>🌅 Sunrise</span>
+        <span id="sunrise">--:--</span>
+      </div>
+      <div class="sun-card">
+        <span>🌇 Sunset</span>
+        <span id="sunset">--:--</span>
+      </div>
+    </div>
+
+    <!-- 5 Day Forecast -->
+    <div class="section-title">5-Day Forecast</div>
+    <div class="forecast-row" id="forecastRow">
+      <div class="forecast-day skeleton">Mon</div>
+      <div class="forecast-day skeleton">Tue</div>
+      <div class="forecast-day skeleton">Wed</div>
+      <div class="forecast-day skeleton">Thu</div>
+      <div class="forecast-day skeleton">Fri</div>
+    </div>
+
+    <!-- Hourly -->
+    <div class="section-title">Hourly Today</div>
+    <div class="hourly-row" id="hourlyRow">
+      <div class="hour-card skeleton">--</div>
+      <div class="hour-card skeleton">--</div>
+      <div class="hour-card skeleton">--</div>
+      <div class="hour-card skeleton">--</div>
+      <div class="hour-card skeleton">--</div>
+      <div class="hour-card skeleton">--</div>
+    </div>
+
+    <!-- Tips -->
+    <div class="tip-box" id="tipBox">
+      <span class="tip-icon">💡</span>
+      <span id="tipText">Search a city to get weather tips!</span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
